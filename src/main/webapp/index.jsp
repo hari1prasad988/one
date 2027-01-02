@@ -4,59 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NexusShop</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eef1f7;--card:#fff;--ink:#101a3a;--mute:#56607e;--line:#d5dbea;--blue:#2743e3;--yellow:#ffd23f}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1228;--card:#171e3b;--ink:#eef1ff;--mute:#a7b0d0;--line:#2c365e;--blue:#4a63f0}}
+:root{color-scheme:light;--bg:#fbfafc;--card:#fff;--ink:#24122b;--mute:#6d5f74;--line:#e6dfea;--plum:#4b1d52;--pink:#ffa8d2;--tint:#f1ebf4}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#160d1a;--card:#221527;--ink:#f8effa;--mute:#bcaac2;--line:#3d2b44;--plum:#6d3277;--tint:#2d1d33}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+:focus-visible{outline:3px solid #e0559b;outline-offset:2px}
 .wrap{max-width:1200px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px}
-.brand{font-size:26px;font-weight:800}
-#search{flex:1;min-width:180px;padding:10px 18px;border:0;border-radius:99px;background:#fff;color:#101a3a}
-nav{display:flex;gap:18px}
-.btn{padding:11px 22px;border-radius:99px;font-weight:600;background:var(--blue);color:#fff}
-.yellow{background:var(--yellow);color:#101a3a}
-h1{font-size:clamp(40px,7vw,84px);line-height:1;letter-spacing:-.03em}
-h2{font-size:32px;margin-bottom:18px}
-.hero{padding-top:48px;padding-bottom:28px}
-.hero p{color:var(--mute);max-width:50ch;margin-top:14px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 20px}
-.chips button{white-space:nowrap;padding:8px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 18px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:12px}
+.brand,h1,h2,.price{font-family:Unbounded,system-ui,sans-serif}
+.brand{font-size:20px;font-weight:700}
+#search{flex:1;min-width:180px;padding:11px 18px;border:1px solid transparent;border-radius:10px;background:var(--tint)}
+nav{display:flex;gap:22px;font-weight:600}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn{padding:10px 20px;border-radius:10px;font-weight:600;background:var(--plum);color:#fff}
+.btn:hover{filter:brightness(1.15)}
+.yellow{background:var(--pink);color:#24122b}
+h1{font-size:clamp(34px,6.5vw,76px);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.25;margin-bottom:18px}
+.hero{margin-top:24px;padding:clamp(32px,6vw,72px);background:var(--plum);color:#fff;border-radius:28px 28px 140px 28px}
+.hero h1{color:var(--pink)}
+.hero p{max-width:46ch;margin-top:18px;font-size:18px}
+.chips{display:flex;gap:24px;overflow-x:auto;margin:32px 0 24px;border-bottom:1px solid var(--line)}
+.chips button{white-space:nowrap;padding:10px 2px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+.chips button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:36px 20px}
 .item{display:flex;flex-direction:column;gap:6px}
-.pic{position:relative;aspect-ratio:4/5;background:var(--line);border-radius:18px;overflow:hidden}
+.item .row{margin-top:auto;padding-top:6px}
+.pic{position:relative;aspect-ratio:1;background:var(--tint);border-radius:14px;overflow:hidden}
 .pic img,.deal img{width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;left:10px;bottom:10px;padding:2px 12px;border-radius:99px;font-weight:600;font-size:13px}
-.wish{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;background:#fff;color:#101a3a;font-size:20px}
-.wish[aria-pressed=true]{background:var(--yellow)}
+.tag{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:6px;font-weight:600;font-size:13px}
+.wish{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;background:#fff;color:#24122b;font-size:20px}
+.wish[aria-pressed=true]{background:var(--pink)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 s,small{color:var(--mute);font-size:14px}
-.deal{display:grid;grid-template-columns:1fr 1fr;background:var(--yellow);color:#101a3a;border-radius:24px;overflow:hidden;margin-top:64px}
-.deal>div{padding:36px}
-.deal img{min-height:240px}
-.deal s{color:#101a3a}
-.price{font-size:44px;font-weight:800}
-#timer{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;margin:8px 0 18px}
-section{scroll-margin-top:130px}
-.block{margin-top:64px}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.quotes figure{background:var(--card);padding:22px;border-radius:18px}
+.deal{display:grid;grid-template-columns:1.2fr 1fr;background:var(--pink);color:#24122b;border-radius:140px 28px 28px 28px;overflow:hidden;margin-top:72px}
+.deal>div{padding:44px 36px}
+.deal img{min-height:260px}
+.deal s{color:#24122b}
+.price{font-size:40px;font-weight:700}
+#timer{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin:8px 0 20px}
+section{scroll-margin-top:140px}
+.block{margin-top:72px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.quotes figure{border-top:3px solid var(--ink);padding-top:16px}
+.quotes blockquote{font-size:18px}
 .quotes figcaption{margin-top:12px;color:var(--mute);font-size:14px}
-form{display:flex;flex-wrap:wrap;gap:10px}
-form input{flex:1;min-width:220px;padding:11px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card)}
-footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0;color:var(--mute)}
+form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px}
+form input{flex:1;min-width:220px;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:24px 0;color:var(--mute)}
 dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(400px,100%);border:0;padding:22px;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0008}
 .line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-@media(max-width:700px){.deal{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:22px 10px}nav{display:none}.item .btn{padding:8px 14px}}
+@media(max-width:700px){.deal{grid-template-columns:1fr;border-radius:80px 20px 20px 20px}.hero{border-radius:20px 20px 80px 20px}.grid{grid-template-columns:1fr 1fr;gap:24px 10px}nav{display:none}.item .row{flex-direction:column;align-items:stretch}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -65,7 +71,7 @@ dialog::backdrop{background:#0008}
   <a class="brand" href="#">NexusShop</a>
   <input id="search" type="search" placeholder="Search products" aria-label="Search products">
   <nav><a href="#shop">Shop</a><a href="#deal">Deal</a><a href="#reviews">Reviews</a></nav>
-  <button class="btn yellow" id="openCart">Cart (<span id="count">0</span>)</button>
+  <button class="btn" id="openCart">Cart (<span id="count">0</span>)</button>
 </div></header>
 
 <main class="wrap">
