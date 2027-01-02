@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NexusShop</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fbfafc;--card:#fff;--ink:#24122b;--mute:#6d5f74;--line:#e6dfea;--plum:#4b1d52;--pink:#ffa8d2;--tint:#f1ebf4}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#160d1a;--card:#221527;--ink:#f8effa;--mute:#bcaac2;--line:#3d2b44;--plum:#6d3277;--tint:#2d1d33}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.55 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
@@ -18,7 +18,7 @@ button{cursor:pointer;border:0;background:none}
 .wrap{max-width:1200px;margin:auto;padding:0 20px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:12px}
-.brand,h1,h2,.price{font-family:Unbounded,system-ui,sans-serif}
+.brand,h1,h2,.price{font-family:Nunito,system-ui,sans-serif}
 .brand{font-size:20px;font-weight:700}
 #search{flex:1;min-width:180px;padding:11px 18px;border:1px solid transparent;border-radius:10px;background:var(--tint)}
 nav{display:flex;gap:22px;font-weight:600}
@@ -64,6 +64,30 @@ dialog::backdrop{background:#0008}
 .line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:700px){.deal{grid-template-columns:1fr;border-radius:80px 20px 20px 20px}.hero{border-radius:20px 20px 80px 20px}.grid{grid-template-columns:1fr 1fr;gap:24px 10px}nav{display:none}.item .row{flex-direction:column;align-items:stretch}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* bright theme */
+:root{--bg:#fffdf5;--card:#fff;--ink:#1b1646;--mute:#5d5880;--line:#e8e4f5;--tint:#eef4ff}
+@media(prefers-color-scheme:dark){:root{--bg:#15122e;--card:#221d45;--ink:#fffdf5;--mute:#bdb8e0;--line:#3a3466;--tint:#262150}}
+header{background:#ffd60a;color:#1b1646;border:0}
+#search{background:#fff;color:#1b1646;border-radius:99px}
+.btn{background:#d6246e;color:#fff;border-radius:99px}
+.yellow{background:#ffd60a;color:#1b1646}
+header .btn{background:#1b1646;color:#fff}
+.hero{background:#4536e8;border-radius:32px}
+.hero h1{color:#ffe45e}
+.chips{border:0;gap:10px;padding:4px}
+.chips button{padding:8px 18px;border:0;border-radius:99px;background:#c9f4e4;color:#1b1646}
+.chips button:nth-child(3n+2){background:#ffd9e8}
+.chips button:nth-child(3n){background:#dcd7ff}
+.chips button[aria-pressed=true]{background:#1b1646;color:#fff;box-shadow:0 0 0 2px #ffd60a}
+.item{background:var(--card);padding:10px;border:2px solid var(--line);border-radius:22px}
+.item:nth-child(4n+1) .pic{background:#ffd9e8}
+.item:nth-child(4n+2) .pic{background:#c9f4e4}
+.deal{background:#ff8a3d;border-radius:32px;color:#1b1646}
+.deal s{color:#1b1646}
+.quotes figure{border:0;border-radius:22px;padding:22px;background:#c9f4e4;color:#1b1646}
+.quotes figure:nth-child(2n){background:#ffd9e8}
+.quotes figcaption{color:#1b1646}
+@media(max-width:700px){.item{padding:6px}}
 </style>
 </head>
 <body>
